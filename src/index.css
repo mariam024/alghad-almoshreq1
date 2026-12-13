@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* ---------- Brand tokens (available as bg-navy, text-gold, font-sans, ...) ---------- */
+@theme {
+  --font-sans: 'Alexandria', 'Segoe UI', Tahoma, Arial, sans-serif;
+  /* Display face for headings and prices: warmer and more characterful than the UI font */
+  --font-display: 'El Messiri', 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+
+  --color-navy: #10294d;
+  --color-navy-deep: #0a1d3a;
+  --color-navy-soft: #26364b;
+  --color-gold: #c5a04b;
+  --color-gold-light: #d4b366;
+  /* Gold for TEXT on light backgrounds: #c5a04b is only 2.3:1 on cream, this one is 5.6:1 */
+  --color-gold-deep: #7d5f17;
+  --color-cream: #f8f7f3;
+  --color-sand: #efe8d8;
+
+  --shadow-card: 0 1px 2px rgba(16, 41, 77, 0.04), 0 12px 32px -8px rgba(16, 41, 77, 0.14);
+  --shadow-card-hover: 0 2px 4px rgba(16, 41, 77, 0.05), 0 28px 48px -12px rgba(16, 41, 77, 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-hero-rise: hero-rise 0.9s var(--ease-out-soft) forwards;
+  --animate-hero-settle: hero-settle 1.8s var(--ease-out-soft) both;
+  --animate-hero-fade: hero-fade 1.6s ease 0.9s forwards;
+  --animate-hero-dash: hero-dash 5s linear infinite;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes hero-fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hero-dash {
+    to {
+      stroke-dashoffset: -56;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* fixed navbar height */
+  }
+
+  body {
+    @apply bg-cream font-sans text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgb(197 160 75 / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Shared buttons (used by Navbar, Hero and the sections you add later) ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full border-[1.5px] border-transparent px-7 py-3 text-base leading-tight font-semibold transition duration-300;
+  }
+
+  .btn-gold {
+    @apply border-gold bg-gold text-navy hover:-translate-y-0.5 hover:border-gold-light hover:bg-gold-light hover:shadow-[0_10px_24px_rgba(197,160,75,0.35)];
+  }
+
+  .btn-outline-light {
+    @apply border-white/70 bg-white/5 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy;
+  }
+
+  .btn-navy {
+    @apply border-navy bg-navy text-white hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy hover:shadow-[0_10px_24px_rgba(197,160,75,0.35)];
+  }
+}
+
+/* Horizontal gutter that lines a full-bleed scroller up with the centred 80rem container,
+   so cards start on the content edge but are free to run off the screen edge. */
+@utility track-gutter {
+  --gutter: max(1rem, calc((100% - 80rem) / 2));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+
+  @media (min-width: 40rem) {
+    --gutter: max(2rem, calc((100% - 80rem) / 2));
+  }
+}
